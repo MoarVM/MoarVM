@@ -1909,13 +1909,27 @@ MVMObject * MVM_string_encode_to_buf_config(MVMThreadContext *tc, MVMString *s, 
         /* Round up, so that every byte has an element to go into. */
         MVMuint64 new_elems = (output_size + elem_size - 1) / elem_size;
         MVMuint8 *dest;
-        MVM_repr_pos_set_elems(tc, buf, prev_elems + new_elems);
-        /* Resizing may have moved the elements to the start of a new
-         * buffer, so locate the end of the old elements only now. */
-        dest = ((MVMArray *)buf)->body.slots.u8
-             + (((MVMArray *)buf)->body.start + prev_elems) * elem_size;
-        memmove(dest, encoded, output_size);
-        memset(dest + output_size, 0, new_elems * elem_size - output_size);
+        /* The resize can throw (a size over the array limit). Until the
+         * bytes are copied, an empty array of buf's type owns the encoded
+         * buffer, so that a throw leaves it to the collector (VMArray's
+         * gc_free frees the slots) instead of leaking it. */
+        MVMObject *encoded_owner;
+        MVMROOT(tc, buf) {
+            encoded_owner = MVM_repr_alloc(tc, STABLE(buf)->WHAT);
+        }
+        ((MVMArray *)encoded_owner)->body.slots.u8 = encoded;
+        /* Rooted, so that the owner cannot be collected (freeing the
+         * buffer) while the bytes are still to be copied. */
+        MVMROOT2(tc, buf, encoded_owner) {
+            MVM_repr_pos_set_elems(tc, buf, prev_elems + new_elems);
+            /* Resizing may have moved the elements to the start of a new
+             * buffer, so locate the end of the old elements only now. */
+            dest = ((MVMArray *)buf)->body.slots.u8
+                 + (((MVMArray *)buf)->body.start + prev_elems) * elem_size;
+            memmove(dest, encoded, output_size);
+            memset(dest + output_size, 0, new_elems * elem_size - output_size);
+            ((MVMArray *)encoded_owner)->body.slots.any = NULL;
+        }
         MVM_free(encoded);
     }
     else {
