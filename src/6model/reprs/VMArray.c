@@ -993,7 +993,7 @@ static void write_buf(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void
 
     /* Throw on invalid slot type, and on the kinds without storage */
     if (repr_data->slot_type < MVM_ARRAY_I64 || repr_data->elem_size == 0) {
-        MVM_exception_throw_adhoc(tc, "MVMArray: write_buf requires an integer type");
+        MVM_exception_throw_adhoc(tc, "MVMArray: write_buf requires an integer or num type");
     }
     /* Throw on negative offset. */
     if (offset < 0) {
@@ -1024,7 +1024,7 @@ static MVMint64 read_buf(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, v
 
     /* Throw on invalid slot type */
     if (repr_data->slot_type < MVM_ARRAY_I64) {
-        MVM_exception_throw_adhoc(tc, "MVMArray: read_buf requires an integer type");
+        MVM_exception_throw_adhoc(tc, "MVMArray: read_buf requires an integer or num type");
     }
 
     /* Compare in elements first, so that offset * elem_size cannot wrap. */
