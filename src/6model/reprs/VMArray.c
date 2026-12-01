@@ -1005,7 +1005,10 @@ static void write_buf(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void
     /* No need to account for start, set_size_internal will take care of that.
      * Compare in elements first, so that offset * elem_size cannot wrap. */
     if ((MVMuint64)offset > elems || (elems - offset) * elem_size < count) {
-        set_size_internal(tc, body, offset + count, repr_data);
+        /* count is in bytes: grow by the whole elements it covers, rounded
+         * up without count + elem_size - 1, which could wrap */
+        MVMuint64 count_in_elems = count / elem_size + (count % elem_size != 0);
+        set_size_internal(tc, body, offset + count_in_elems, repr_data);
         start = body->start;
     }
 
