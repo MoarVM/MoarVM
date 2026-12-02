@@ -55,8 +55,8 @@ struct MVMSpeshArgGuardNode {
      * the guard tree node array. A "no" value of zero indicates that there
      * are no more options, and the match should be termianted without a
      * result. */
-    MVMuint16 yes;
-    MVMuint16 no;
+    MVMuint32 yes;
+    MVMuint32 no;
 
     /* Data for the operation; union discriminated by op. */
     union {
