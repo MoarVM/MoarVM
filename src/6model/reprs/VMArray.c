@@ -1012,9 +1012,9 @@ static void write_buf(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void
     MVMuint64 start = body->start;
     MVMuint64 elems = body->elems;
 
-    /* Throw on invalid slot type */
-    if (repr_data->slot_type < MVM_ARRAY_I64) {
-        MVM_exception_throw_adhoc(tc, "MVMArray: write_buf requires an integer type");
+    /* Throw on invalid slot type, and on the kinds without storage */
+    if (repr_data->slot_type < MVM_ARRAY_I64 || repr_data->elem_size == 0) {
+        MVM_exception_throw_adhoc(tc, "MVMArray: write_buf requires an integer or num type");
     }
     /* Throw on negative offset. */
     if (offset < 0) {
@@ -1023,9 +1023,13 @@ static void write_buf(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void
 
     /* resize the array if necessary*/
     size_t elem_size = repr_data->elem_size;
-    /* No need to account for start, set_size_internal will take care of that */
-    if (elems * elem_size < offset * elem_size + count) {
-        set_size_internal(tc, body, offset + count, repr_data);
+    /* No need to account for start, set_size_internal will take care of that.
+     * Compare in elements first, so that offset * elem_size cannot wrap. */
+    if ((MVMuint64)offset > elems || (elems - offset) * elem_size < count) {
+        /* count is in bytes: grow by the whole elements it covers, rounded
+         * up without count + elem_size - 1, which could wrap */
+        MVMuint64 count_in_elems = count / elem_size + (count % elem_size != 0);
+        set_size_internal(tc, body, offset + count_in_elems, repr_data);
         start = body->start;
     }
 
@@ -1041,10 +1045,12 @@ static MVMint64 read_buf(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, v
 
     /* Throw on invalid slot type */
     if (repr_data->slot_type < MVM_ARRAY_I64) {
-        MVM_exception_throw_adhoc(tc, "MVMArray: read_buf requires an integer type");
+        MVM_exception_throw_adhoc(tc, "MVMArray: read_buf requires an integer or num type");
     }
 
-    if (offset < 0 || (start + body->elems) * elem_size < offset * elem_size + count) {
+    /* Compare in elements first, so that offset * elem_size cannot wrap. */
+    if (offset < 0 || (MVMuint64)offset > body->elems
+            || (body->elems - offset) * elem_size < count) {
         MVM_exception_throw_adhoc(tc, "MVMArray: read_buf out of bounds offset %"PRIi64" start %"PRIi64" elems %"PRIu64" count %"PRIu64, offset, start, body->elems, count);
     }
 
