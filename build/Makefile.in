@@ -14,7 +14,7 @@ RM_RF  = $(PERL) -MExtUtils::Command -e rm_rf
 RM_F   = $(PERL) -MExtUtils::Command -e rm_f
 
 MINGW_UNICODE = @mingw_unicode@
-
+LIBFFI_SENTINEL = 3rdparty/libffi/install.done
 
 CONFIG    = @config@
 ADDCONFIG =
@@ -726,9 +726,11 @@ tools/repr_size_table@exe@: tools/repr_size_table@obj@ @moarlib@ $(DLL_LIBS)
 	$(MSG) linking $@
 	$(CMD)@cmprule@ $(NOOUT)
 
-@lflib@: @lfobjects@
+@lflib@: @lfobjects@ $(LIBFFI_SENTINEL)
+
+$(LIBFFI_SENTINEL):
 	$(MSG) linking $@
-	$(CMD)@lfrule@ $(NOOUT)
+	$(CMD)@lfrule@ && touch install.done $(NOOUT)
 
 pkgconfig/moar.pc: build/mk-moar-pc.pl
 	$(PERL) build/mk-moar-pc.pl $@
