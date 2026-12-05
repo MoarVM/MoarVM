@@ -374,7 +374,7 @@ else {
                         . "\t\$(CP) 3rdparty/libffi/install/include/*.h \"\$(DESTDIR)\$(PREFIX)/include/libffi\"\n";
     $config{libffi_include} = '@ccincsystem@3rdparty/libffi/install/include';
     $config{libffi_object} = '3rdparty/libffi/install/lib/@obj@';
-    push @hllincludes, 'ffi';
+    push @hllincludes, 'libffi';
 }
 
 # The ZSTD_CStream API is only exposed starting at version 1.0.0

@@ -622,7 +622,7 @@ moar@exe@: @lflib@ $(MAIN_OBJECTS) @moar@
 
 libuv: @uvlib@
 
-$(MAIN_OBJECTS) $(OBJECTS): $(HEADERS)
+$(MAIN_OBJECTS) $(OBJECTS): $(HEADERS) $(LIBFFI_SENTINEL)
 
 @zmij_object@:
 	$(MSG) compiling $@
