@@ -14,7 +14,7 @@ RM_RF  = $(PERL) -MExtUtils::Command -e rm_rf
 RM_F   = $(PERL) -MExtUtils::Command -e rm_f
 
 MINGW_UNICODE = @mingw_unicode@
-
+LIBFFI_SENTINEL = 3rdparty/libffi/install.done
 
 CONFIG    = @config@
 ADDCONFIG =
@@ -608,7 +608,7 @@ reconfig: realclean
 clangcheck gcccheck:
 	@$(MAKE) --no-print-directory -f tools/check.mk $@
 
-moar@exe@: $(MAIN_OBJECTS) @moar@
+moar@exe@: @lflib@ $(MAIN_OBJECTS) @moar@
 	$(MSG) linking $@
 	$(CMD)$(LD) @ldout@$@ $(LDFLAGS) $(MINGW_UNICODE) $(MAIN_OBJECTS) $(MAIN_LIBS)
 
@@ -622,7 +622,7 @@ moar@exe@: $(MAIN_OBJECTS) @moar@
 
 libuv: @uvlib@
 
-$(MAIN_OBJECTS) $(OBJECTS): $(HEADERS)
+$(MAIN_OBJECTS) $(OBJECTS): $(HEADERS) $(LIBFFI_SENTINEL)
 
 @zmij_object@:
 	$(MSG) compiling $@
@@ -726,12 +726,11 @@ tools/repr_size_table@exe@: tools/repr_size_table@obj@ @moarlib@ $(DLL_LIBS)
 	$(MSG) linking $@
 	$(CMD)@cmprule@ $(NOOUT)
 
-@dclib@:
-	$(MSG) building dyncall...
-	$(CMD)@dcrule@ $(NOOUT)
-	$(MSG) done.
+@lflib@: @lfobjects@ $(LIBFFI_SENTINEL)
 
-@dcblib@ @dllib@: @dclib@
+$(LIBFFI_SENTINEL):
+	$(MSG) linking $@
+	$(CMD)@lfrule@ && touch install.done $(NOOUT)
 
 pkgconfig/moar.pc: build/mk-moar-pc.pl
 	$(PERL) build/mk-moar-pc.pl $@
@@ -751,7 +750,6 @@ realclean: clean
 	-$(RM) @laolib@ $(NOOUT) $(NOERR)
 	-$(CMD)@tomclean@ $(NOOUT) $(NOERR)
 	-$(CMD)@shaclean@ $(NOOUT) $(NOERR)
-	-$(CMD)@dcclean@ $(NOOUT) $(NOERR)
 	-$(CMD)@cmpclean@ $(NOOUT) $(NOERR)
 	-$(RM) $(MINILUA) $(NOOUT) $(NOERR)
 
