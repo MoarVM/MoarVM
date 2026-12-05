@@ -451,6 +451,10 @@ my %OS_WIN32 = (
             %TP_UVDUMMY,
             src => [ qw( 3rdparty/libuv/src 3rdparty/libuv/src/win ) ],
         },
+        lf => {
+            %TP_LF,
+            rule  => 'cd 3rdparty/libffi && ./autogen.sh && ./configure --disable-builddir --disable-docs --prefix=' . catdir(rel2abs(), '3rdparty', 'libffi', 'install') . ' CC=msvcc.sh CXX=msvcc.sh LD=link CPP="cl -nologo -EP" CXXCPP="cl -nologo -EP" CPPFLAGS="-DFFI_BUILDING_DLL -Wno-error=pointer-arith"\' && $(MAKE) install',
+        }
     },
 );
 
