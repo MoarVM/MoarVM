@@ -1,3 +1,6 @@
+#ifndef MVM_SPESH_DISP_H
+#define MVM_SPESH_DISP_H
+
 /* Information held about a dispatch with resume initialization arguments. */
 struct MVMSpeshResumeInit {
     /* The dispatch program. */
@@ -33,3 +36,5 @@ MVMOpInfo * MVM_spesh_disp_initialize_resumption_op_info(MVMThreadContext *tc,
 MVMCallsite * MVM_spesh_disp_callsite_for_dispatch_op(MVMuint16 opcode, MVMuint8 *args,
         MVMCompUnit *cu);
 int MVM_spesh_disp_optimize(MVMThreadContext *tc, MVMSpeshGraph *g, MVMSpeshBB *bb, MVMSpeshPlanned *p, MVMSpeshIns *ins, MVMSpeshIns **next_ins);
+
+#endif /* MVM_SPESH_DISP_H */

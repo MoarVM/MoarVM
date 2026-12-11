@@ -1,3 +1,6 @@
+#ifndef MVM_STRINGS_SHIFTJIS_CODEINDEX_H
+#define MVM_STRINGS_SHIFTJIS_CODEINDEX_H
+
 #define SHIFTJIS_NULL -1
 struct shiftjis_offset {
     MVMuint16 location;
@@ -7925,3 +7928,5 @@ static MVMint16 shift_jis_cp_to_index (MVMThreadContext *tc, MVMGrapheme32 codep
     }
 }
 /* End generated code */
+
+#endif /* MVM_STRINGS_SHIFTJIS_CODEINDEX_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_CONTAINERS_H
+#define MVM_6MODEL_CONTAINERS_H
+
 /* Container specification information, for types that serve as containers.
  * A container is something that can be assigned into. It may be some kind
  * of container object (like Rakudo's Scalar) or it may be a reference to a
@@ -106,3 +109,5 @@ MVMint64 MVM_6model_container_atomic_add(MVMThreadContext *tc, MVMObject *cont, 
 
 void *MVM_container_devirtualize_fetch_for_jit(MVMThreadContext *tc, MVMSTable *st, MVMuint16 type);
 void *MVM_container_devirtualize_store_for_jit(MVMThreadContext *tc, MVMSTable *st, MVMuint16 type);
+
+#endif /* MVM_6MODEL_CONTAINERS_H */

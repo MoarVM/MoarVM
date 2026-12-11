@@ -1,3 +1,6 @@
+#ifndef MVM_JIT_INTERNAL_H
+#define MVM_JIT_INTERNAL_H
+
 /* Internal header for the MoarVM JIT compiler. Probably best not to use it
  * outside the JIT */
 
@@ -111,3 +114,5 @@ extern const MVMBitmap MVM_JIT_REGISTER_CLASS[];
 #define MVM_ARRAY_SIZE(x) (sizeof(x)/sizeof(x[0]))
 
 const char * MVM_register_type(MVMint8 reg_type);
+
+#endif /* MVM_JIT_INTERNAL_H */

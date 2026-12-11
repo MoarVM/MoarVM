@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMHASH_H
+#define MVM_6MODEL_REPRS_MVMHASH_H
+
 /* Representation used by VM-level hashes. */
 
 struct MVMHashEntry {
@@ -20,3 +23,5 @@ const MVMREPROps * MVMHash_initialize(MVMThreadContext *tc);
 
 void MVMHash_at_key(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *data, MVMObject *key_obj, MVMRegister *result, MVMuint16 kind);
 void MVMHash_bind_key(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *data, MVMObject *key_obj, MVMRegister value, MVMuint16 kind);
+
+#endif /* MVM_6MODEL_REPRS_MVMHASH_H */

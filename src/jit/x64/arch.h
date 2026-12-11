@@ -1,3 +1,6 @@
+#ifndef MVM_JIT_X64_ARCH_H
+#define MVM_JIT_X64_ARCH_H
+
 /* Declaration of architecture specific register names */
 
 #define MVM_JIT_ARCH_GPR(_) \
@@ -37,3 +40,5 @@
     _(XMM15)
 
 #define MVM_JIT_ARCH_NUM_REG 32
+
+#endif /* MVM_JIT_X64_ARCH_H */

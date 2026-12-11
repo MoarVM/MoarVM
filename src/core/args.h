@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_ARGS_H
+#define MVM_CORE_ARGS_H
+
 /* Container for arguments being passed to something to invoke it. */
 struct MVMArgs {
     /* The callsite that describes the arguments. */
@@ -145,3 +148,5 @@ void MVM_args_bind_succeeded(MVMThreadContext *tc, MVMDispInlineCacheEntry **ice
 /* Required/optional constants. */
 #define MVM_ARG_OPTIONAL    0
 #define MVM_ARG_REQUIRED    1
+
+#endif /* MVM_CORE_ARGS_H */

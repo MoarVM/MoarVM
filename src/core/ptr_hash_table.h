@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_PTR_HASH_TABLE_H
+#define MVM_CORE_PTR_HASH_TABLE_H
+
 /* A Better Hash.
 
 A C implementation of https://github.com/martinus/robin-hood-hashing
@@ -67,3 +70,5 @@ struct MVMPtrHashEntry {
     const void *key;
     uintptr_t value;
 };
+
+#endif /* MVM_CORE_PTR_HASH_TABLE_H */

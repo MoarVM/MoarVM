@@ -1,3 +1,6 @@
+#ifndef MVM_GC_DEBUG_H
+#define MVM_GC_DEBUG_H
+
 /* This flag enables/disables various bits of GC debugging sanity checks:
  * 0 = No checking
  * 1 = Checks on reference assignments and other relatively cheap cases
@@ -39,3 +42,5 @@
 #define MVM_ASSERT_NOT_FROMSPACE(tc, c)
 #define MVM_CHECK_CALLER_CHAIN(tc, f)
 #endif
+
+#endif /* MVM_GC_DEBUG_H */

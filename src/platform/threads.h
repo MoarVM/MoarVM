@@ -1,3 +1,6 @@
+#ifndef MVM_PLATFORM_THREADS_H
+#define MVM_PLATFORM_THREADS_H
+
 #if defined _WIN32
 #define MVM_platform_thread_yield SwitchToThread
 #elif defined MVM_HAS_PTHREAD_YIELD
@@ -18,3 +21,5 @@
 #define MVM_platform_thread_exit(status) pthread_exit(status)
 #define MVM_platform_thread_id() (MVMint64)uv_thread_self()
 #endif
+
+#endif /* MVM_PLATFORM_THREADS_H */

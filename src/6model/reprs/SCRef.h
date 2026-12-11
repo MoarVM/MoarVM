@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_SCREF_H
+#define MVM_6MODEL_REPRS_SCREF_H
+
 /* A serialization context exists (optionally) per compilation unit.
  * It contains the declarative objects for the compilation unit, and
  * they are serialized if code is pre-compiled. */
@@ -69,3 +72,5 @@ struct MVMSerializationContext {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMSCRef_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_SCREF_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_JIT_GRAPH_H
+#define MVM_JIT_GRAPH_H
+
 /* The MVMJitGraph is - for now - really a linked list of instructions.
  * It's likely I'll add complexity when it's needed */
 struct MVMJitGraph {
@@ -308,3 +311,5 @@ struct MVMJitNode {
 
 MVMJitGraph* MVM_jit_try_make_graph(MVMThreadContext *tc, MVMSpeshGraph *sg);
 void MVM_jit_graph_destroy(MVMThreadContext *tc, MVMJitGraph *graph);
+
+#endif /* MVM_JIT_GRAPH_H */

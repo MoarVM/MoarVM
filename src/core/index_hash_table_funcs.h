@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_INDEX_HASH_TABLE_FUNCS_H
+#define MVM_CORE_INDEX_HASH_TABLE_FUNCS_H
+
 /* These are private. We need them out here for the inline functions. Use those.
  */
 /* See comments in hash_allocate_common (and elsewhere) before changing the
@@ -172,3 +175,5 @@ MVM_STATIC_INLINE int MVM_index_hash_built(MVMThreadContext *tc,
                                            MVMIndexHashTable *hashtable) {
     return !!hashtable->table;
 }
+
+#endif /* MVM_CORE_INDEX_HASH_TABLE_FUNCS_H */

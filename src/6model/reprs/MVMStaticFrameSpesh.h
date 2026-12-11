@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMSTATICFRAMESPESH_H
+#define MVM_6MODEL_REPRS_MVMSTATICFRAMESPESH_H
+
 /* Representation used for holding specializer (dynamic optimization) data
  * about a static frame (logged statistics, generated specializations, and
  * so forth). */
@@ -36,3 +39,5 @@ struct MVMStaticFrameSpesh {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMStaticFrameSpesh_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MVMSTATICFRAMESPESH_H */

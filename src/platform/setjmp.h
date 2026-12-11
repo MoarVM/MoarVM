@@ -1,3 +1,6 @@
+#ifndef MVM_PLATFORM_SETJMP_H
+#define MVM_PLATFORM_SETJMP_H
+
 /* In later Windows versions the longjmp implementation tries to perform stack
  * unwinding (for the purposes of cleanup). This is problematic for MoarVM
  * because our JIT produces frames that this stack unwinder doesn't understand.
@@ -51,3 +54,5 @@
 #    define MVM_setjmp setjmp
 #  endif
 #endif
+
+#endif /* MVM_PLATFORM_SETJMP_H */

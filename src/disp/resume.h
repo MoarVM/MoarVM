@@ -1,3 +1,6 @@
+#ifndef MVM_DISP_RESUME_H
+#define MVM_DISP_RESUME_H
+
 /* How do we find the resume init arguments for the dispatch? */
 typedef enum {
     /* Using an untranslated dispatch program; in this case there's either a
@@ -77,3 +80,5 @@ void MVM_disp_resume_mark_resumption_state(MVMThreadContext *tc, MVMDispResumpti
         MVMGCWorklist *worklist, MVMHeapSnapshotState *snapshot);
 void MVM_disp_resume_destroy_resumption_state(MVMThreadContext *tc,
         MVMDispResumptionState *res_state);
+
+#endif /* MVM_DISP_RESUME_H */

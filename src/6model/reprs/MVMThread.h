@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMTHREAD_H
+#define MVM_6MODEL_REPRS_MVMTHREAD_H
+
 /* Various stages a thread can be in. */
 typedef enum {
     MVM_thread_stage_unstarted = 0,
@@ -45,3 +48,5 @@ struct MVMThread {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMThread_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MVMTHREAD_H */

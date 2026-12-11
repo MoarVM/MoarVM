@@ -1,3 +1,6 @@
+#ifndef MVM_MOAR_H
+#define MVM_MOAR_H
+
 /* Configuration. */
 #include "gen/config.h"
 
@@ -393,3 +396,5 @@ AO_t AO_fetch_compare_and_swap_emulation(volatile AO_t *addr, AO_t old_val, AO_t
 #define MVM_load(addr) AO_load_full((volatile AO_t *)(addr))
 
 #endif
+
+#endif /* MVM_MOAR_H */

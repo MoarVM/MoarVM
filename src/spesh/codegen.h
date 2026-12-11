@@ -1,3 +1,6 @@
+#ifndef MVM_SPESH_CODEGEN_H
+#define MVM_SPESH_CODEGEN_H
+
 /* The result produced from specializing bytecode. */
 struct MVMSpeshCode {
     /* The specialized bytecode. */
@@ -20,3 +23,5 @@ struct MVMSpeshCode {
 };
 
 MVMSpeshCode * MVM_spesh_codegen(MVMThreadContext *tc, MVMSpeshGraph *g);
+
+#endif /* MVM_SPESH_CODEGEN_H */

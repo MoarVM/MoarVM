@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_NATIVECALL_H
+#define MVM_CORE_NATIVECALL_H
+
 /* The various native call argument types. */
 #define MVM_NATIVECALL_ARG_VOID            0
 #define MVM_NATIVECALL_ARG_CHAR            2
@@ -159,3 +162,5 @@ MVMJitGraph *MVM_nativecall_jit_graph_for_caller_code(
     MVMint16            dst,
     MVMSpeshIns       **arg_ins
 );
+
+#endif /* MVM_CORE_NATIVECALL_H */

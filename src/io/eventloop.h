@@ -1,3 +1,6 @@
+#ifndef MVM_IO_EVENTLOOP_H
+#define MVM_IO_EVENTLOOP_H
+
 /* Operations table for a certain type of asynchronous task that can be run on
  * the event loop. */
 struct MVMAsyncTaskOps {
@@ -33,3 +36,5 @@ void MVM_io_eventloop_start(MVMThreadContext *tc);
 void MVM_io_eventloop_stop(MVMThreadContext *tc);
 void MVM_io_eventloop_join(MVMThreadContext *tc);
 void MVM_io_eventloop_destroy(MVMThreadContext *tc);
+
+#endif /* MVM_IO_EVENTLOOP_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_GC_GEN2_H
+#define MVM_GC_GEN2_H
+
 /* Represents the objects for a particular size class. */
 struct MVMGen2SizeClass {
     /* Each page holds a certain number of collectables. We know
@@ -71,3 +74,5 @@ void * MVM_gc_gen2_allocate_zeroed(MVMGen2Allocator *al, MVMuint32 size);
 void MVM_gc_gen2_destroy(MVMInstance *i, MVMGen2Allocator *allocator);
 void MVM_gc_gen2_transfer(MVMThreadContext *src, MVMThreadContext *dest);
 void MVM_gc_gen2_compact_overflows(MVMGen2Allocator *allocator);
+
+#endif /* MVM_GC_GEN2_H */

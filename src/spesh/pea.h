@@ -1,3 +1,6 @@
+#ifndef MVM_SPESH_PEA_H
+#define MVM_SPESH_PEA_H
+
 /* Information about an allocation we are tracking in partial escape analysis. */
 struct MVMSpeshPEAAllocation {
     /* The allocating instruction. */
@@ -73,3 +76,5 @@ struct MVMSpeshPEADeoptPoint {
 
 void MVM_spesh_pea(MVMThreadContext *tc, MVMSpeshGraph *g);
 void MVM_spesh_pea_destroy_deopt_info(MVMThreadContext *tc, MVMSpeshPEADeopt *deopt_pea);
+
+#endif /* MVM_SPESH_PEA_H */

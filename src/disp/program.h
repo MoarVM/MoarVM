@@ -1,3 +1,6 @@
+#ifndef MVM_DISP_PROGRAM_H
+#define MVM_DISP_PROGRAM_H
+
 /* A dispatch program is set of operations that we execute in order to perform
  * a dispatch. A dispatch callsite goes through a number of states:
  *
@@ -706,3 +709,5 @@ void MVM_disp_program_destroy(MVMThreadContext *tc, MVMDispProgram *dp);
 void MVM_disp_program_recording_destroy(MVMThreadContext *tc, MVMDispProgramRecording *rec);
 
 const char *MVM_disp_opcode_to_name(MVMDispProgramOpcode op);
+
+#endif /* MVM_DISP_PROGRAM_H */

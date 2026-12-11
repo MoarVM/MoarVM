@@ -1,3 +1,6 @@
+#ifndef MVM_JIT_REGISTER_H
+#define MVM_JIT_REGISTER_H
+
 /* Different places in which we can store stuff. */
 typedef enum {
     MVM_JIT_STORAGE_NONE,
@@ -28,3 +31,5 @@ void MVM_jit_arch_storage_for_arglist(MVMThreadContext *tc, MVMJitCompiler *comp
                                       MVMJitExprTree *tree, MVMint32 arglist_node,
                                       MVMJitStorageRef *storage);
 MVMJitStorageClass MVM_jit_arch_register_class(MVMuint8 register_id);
+
+#endif /* MVM_JIT_REGISTER_H */

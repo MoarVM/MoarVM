@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_CONCBLOCKINGQUEUE_H
+#define MVM_6MODEL_REPRS_CONCBLOCKINGQUEUE_H
+
 /* A single node in the concurrent blocking queue. */
 struct MVMConcBlockingQueueNode {
     MVMObject                *value;
@@ -38,3 +41,5 @@ MVMObject * MVM_concblockingqueue_poll(MVMThreadContext *tc, MVMConcBlockingQueu
 
 /* Purely for the convenience of the jit */
 MVMObject * MVM_concblockingqueue_jit_poll(MVMThreadContext *tc, MVMObject *queue);
+
+#endif /* MVM_6MODEL_REPRS_CONCBLOCKINGQUEUE_H */

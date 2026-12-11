@@ -1,3 +1,6 @@
+#ifndef MVM_PLATFORM_SOCKET_H
+#define MVM_PLATFORM_SOCKET_H
+
 #ifdef _WIN32
 #  include <winsock2.h>
 #  include <ws2tcpip.h>
@@ -36,3 +39,5 @@ typedef int MVMSocket;
 #  define MVM_platform_close_socket close
 #  define MVM_platform_isatty isatty
 #endif
+
+#endif /* MVM_PLATFORM_SOCKET_H */

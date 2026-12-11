@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_CSTR_H
+#define MVM_6MODEL_REPRS_CSTR_H
+
 /* Representation for C Str. */
 struct MVMCStrBody {
     MVMString *orig;
@@ -11,3 +14,5 @@ struct MVMCStr {
 
 /* Initializes the CStr REPR. */
 const MVMREPROps * MVMCStr_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_CSTR_H */

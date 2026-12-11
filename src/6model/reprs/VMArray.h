@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_VMARRAY_H
+#define MVM_6MODEL_REPRS_VMARRAY_H
+
 /* Concurrent use of a VMArray is erroneous. This debugging option will
  * catch bad usages. (Eventually, we will refactor VMArray to not have
  * this issue.) */
@@ -85,3 +88,5 @@ void *MVM_VMArray_find_fast_impl_for_jit(MVMThreadContext *tc, MVMSTable *st, MV
 void MVM_VMArray_bind_pos(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *data, MVMint64 index, MVMRegister value, MVMuint16 kind);
 
 void MVM_VMArray_push(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *data, MVMRegister value, MVMuint16 kind);
+
+#endif /* MVM_6MODEL_REPRS_VMARRAY_H */

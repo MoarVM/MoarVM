@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_INSTANCE_H
+#define MVM_CORE_INSTANCE_H
+
 /* The various "bootstrap" types, based straight off of some core
  * representations. They are used during the 6model bootstrap. */
 struct MVMBootTypes {
@@ -583,3 +586,5 @@ struct MVMInstance {
 
     MVMEventSubscriptions subscriptions;
 };
+
+#endif /* MVM_CORE_INSTANCE_H */

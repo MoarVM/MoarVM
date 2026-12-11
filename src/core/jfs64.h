@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_JFS64_H
+#define MVM_CORE_JFS64_H
+
 /* This is the "A small noncryptographic PRNG" by Bob Jenkins, later given the name JFS64.
    http://burtleburtle.net/bob/rand/smallprng.html
    "I wrote this PRNG. I place it in the public domain."
@@ -32,3 +35,5 @@ MVM_STATIC_INLINE void jfs64_init(MVMuint64 *rand_state, MVMuint64 seed) {
         (void)jfs64_generate_uint64(rand_state);
     }
 }
+
+#endif /* MVM_CORE_JFS64_H */

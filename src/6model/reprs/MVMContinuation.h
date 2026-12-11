@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMCONTINUATION_H
+#define MVM_6MODEL_REPRS_MVMCONTINUATION_H
+
 /* Representation for a continuation in the VM. */
 struct MVMContinuationBody {
     /* The top record on the callstack. */
@@ -36,3 +39,5 @@ struct MVMContinuation {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMContinuation_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MVMCONTINUATION_H */

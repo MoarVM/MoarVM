@@ -1,3 +1,6 @@
+#ifndef MVM_JIT_COMPILE_H
+#define MVM_JIT_COMPILE_H
+
 struct MVMJitCode {
     void     (*func_ptr)(MVMThreadContext *tc, MVMCompUnit *cu, void * label);
     size_t     size;
@@ -51,3 +54,5 @@ void MVM_jit_compile_memory_copy(MVMThreadContext *tc, MVMJitCompiler *compiler,
                                  MVMJitTile *tile, MVMJitExprTree *tree);
 void MVM_jit_compile_guard(MVMThreadContext *tc, MVMJitCompiler *compiler,
                            MVMJitTile *tile, MVMJitExprTree *tree);
+
+#endif /* MVM_JIT_COMPILE_H */

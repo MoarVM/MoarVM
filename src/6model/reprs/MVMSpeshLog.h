@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMSPESHLOG_H
+#define MVM_6MODEL_REPRS_MVMSPESHLOG_H
+
 /* Representation used for holding data logged by the interpreter for the
  * purpose of producing specializations. */
 
@@ -108,3 +111,5 @@ struct MVMSpeshLog {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMSpeshLog_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MVMSPESHLOG_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_BITMAP_H
+#define MVM_CORE_BITMAP_H
+
 /* basic bitmap implementation */
 typedef MVMuint64 MVMBitmap;
 
@@ -76,3 +79,5 @@ MVM_STATIC_INLINE MVMBitmap MVM_bitmap_with_set(MVMBitmap bitmap, MVMuint8 bit) 
 MVM_STATIC_INLINE MVMBitmap MVM_bitmap_with_clear(MVMBitmap bitmap, MVMuint8 bit) {
     return bitmap & ~(1 << bit);
 }
+
+#endif /* MVM_CORE_BITMAP_H */
