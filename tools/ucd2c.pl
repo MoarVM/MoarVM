@@ -127,7 +127,7 @@ sub main {
 
     progress_header('Join and write out .c/.h file sections');
     write_file('src/strings/unicode_db.c', join_sections($DB_SECTIONS));
-    write_file('src/strings/unicode_gen.h', join_sections($H_SECTIONS));
+    write_file('src/strings/unicode_gen.h', include_guard('MVM_STRINGS_UNICODE_GEN_H', join_sections($H_SECTIONS)));
 
     progress_header('Writing quick property macro header');
     macroize_quick_props();
@@ -2989,7 +2989,7 @@ sub macroize_quick_props {
     }
 
     # Write test macros to special C header file
-    write_file("src/strings/unicode_prop_macros.h", (join("\n", @result) . "\n"));
+    write_file("src/strings/unicode_prop_macros.h", include_guard('MVM_STRINGS_UNICODE_PROP_MACROS_H', join("\n", @result) . "\n"));
 }
 
 # Join file sections, respecting prereqs and sorting order
@@ -3027,6 +3027,13 @@ sub join_sections {
     }
 
     return $content;
+}
+
+# Wrap the contents of a generated header in an include guard.
+sub include_guard {
+    my ($guard, $contents) = @_;
+    $contents .= "\n" unless $contents =~ /\n\z/;
+    return "#ifndef $guard\n#define $guard\n\n$contents\n#endif /* $guard */\n";
 }
 
 # Spurt UTF-8 contents to a file

@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMCOMPUNIT_H
+#define MVM_6MODEL_REPRS_MVMCOMPUNIT_H
+
 struct MVMExtOpRecord {
     /* Used to query the extop registry. */
     MVMString *name;
@@ -153,3 +156,5 @@ struct MVMCompUnit {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMCompUnit_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MVMCOMPUNIT_H */

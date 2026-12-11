@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_REENTRANTMUTEX_H
+#define MVM_6MODEL_REPRS_REENTRANTMUTEX_H
+
 /* Representation used for VM thread handles. */
 struct MVMReentrantMutexBody {
     /* The (non-reentrant) mutex supplied by libuv. Sadly, we have to hold it
@@ -24,3 +27,5 @@ void MVM_reentrantmutex_lock_checked(MVMThreadContext *tc, MVMObject *lock);
 void MVM_reentrantmutex_lock(MVMThreadContext *tc, MVMReentrantMutex *rm);
 void MVM_reentrantmutex_unlock_checked(MVMThreadContext *tc, MVMObject *lock);
 void MVM_reentrantmutex_unlock(MVMThreadContext *tc, MVMReentrantMutex *rm);
+
+#endif /* MVM_6MODEL_REPRS_REENTRANTMUTEX_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_CALLSITE_H
+#define MVM_CORE_CALLSITE_H
+
 /* Callsite argument flags. */
 #define MVM_CALLSITE_ARG_TYPE_MASK       143
 #define MVM_CALLSITE_ARG_NAMED_FLAT_MASK 159
@@ -156,3 +159,5 @@ MVM_STATIC_INLINE const char * MVM_callsite_arg_type_name(MVMCallsiteFlags f) {
             return "unknown";
     }
 }
+
+#endif /* MVM_CORE_CALLSITE_H */

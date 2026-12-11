@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_NATIVECALL_H
+#define MVM_6MODEL_REPRS_NATIVECALL_H
+
 /* Representation for a native callsite. */
 struct MVMNativeCallBody {
     char       *lib_name;
@@ -27,3 +30,5 @@ struct MVMNativeCall {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMNativeCall_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_NATIVECALL_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMEXCEPTION_H
+#define MVM_6MODEL_REPRS_MVMEXCEPTION_H
+
 /* Representation for an exception in MoarVM. */
 struct MVMExceptionBody {
     /* The exception message. */
@@ -27,3 +30,5 @@ struct MVMException {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMException_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MVMEXCEPTION_H */

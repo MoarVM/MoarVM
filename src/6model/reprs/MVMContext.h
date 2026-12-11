@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMCONTEXT_H
+#define MVM_6MODEL_REPRS_MVMCONTEXT_H
+
 /* Representation for a context in the VM. Holds an MVMFrame and perhaps also
  * a path to follow to reach the represented content. The path following is
  * done lazily so as to cope with inlines but also to cope with deopt taking
@@ -47,3 +50,5 @@ MVMObject * MVM_context_caller_lookup(MVMThreadContext *tc, MVMContext *ctx, MVM
 
 /* Compatibility shim for Rakudo ext ops. */
 #define MVM_frame_context_wrapper MVM_context_from_frame
+
+#endif /* MVM_6MODEL_REPRS_MVMCONTEXT_H */

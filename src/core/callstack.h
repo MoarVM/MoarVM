@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_CALLSTACK_H
+#define MVM_CORE_CALLSTACK_H
+
 /* The call stack consists of a series of regions, which each contain records.
  * These records represent the things that are in dynamic scope. This includes
  * bytecode-level call frames, dispatcher record state, dispatcher program
@@ -530,3 +533,5 @@ MVM_STATIC_INLINE MVMCallStackRecord * MVM_callstack_prev_significant_record(
         prev = prev->prev;
     return prev;
 }
+
+#endif /* MVM_CORE_CALLSTACK_H */

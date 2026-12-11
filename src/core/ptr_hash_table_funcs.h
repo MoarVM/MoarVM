@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_PTR_HASH_TABLE_FUNCS_H
+#define MVM_CORE_PTR_HASH_TABLE_FUNCS_H
+
 /* These are private. We need them out here for the inline functions. Use those.
  */
 /* See comments in hash_allocate_common (and elsewhere) before changing the
@@ -148,3 +151,5 @@ struct MVMPtrHashEntry *MVM_ptr_hash_lvalue_fetch(MVMThreadContext *tc,
 uintptr_t MVM_ptr_hash_fetch_and_delete(MVMThreadContext *tc,
                                         MVMPtrHashTable *hashtable,
                                         const void *key);
+
+#endif /* MVM_CORE_PTR_HASH_TABLE_FUNCS_H */

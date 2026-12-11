@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_H
+#define MVM_6MODEL_REPRS_H
+
 /* Pull in all of the core REPRs. */
 #include "6model/reprs/MVMString.h"
 #include "6model/reprs/VMArray.h"
@@ -229,3 +232,5 @@ MVMStorageSpec MVM_REPR_DEFAULT_GET_VALUE_STORAGE_SPEC(MVMThreadContext *tc, MVM
 MVM_STATIC_INLINE MVMint32 MVM_code_iscode(MVMThreadContext *tc, MVMObject *code) {
     return REPR(code)->ID == MVM_REPR_ID_MVMCode && IS_CONCRETE(code);
 }
+
+#endif /* MVM_6MODEL_REPRS_H */

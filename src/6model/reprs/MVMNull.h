@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMNULL_H
+#define MVM_6MODEL_REPRS_MVMNULL_H
+
 /* Representation used by the null REPR. */
 struct MVMNull {
     MVMObject common;
@@ -10,3 +13,5 @@ const MVMREPROps * MVMNull_initialize(MVMThreadContext *tc);
 MVM_STATIC_INLINE MVMint64 MVM_is_null(MVMThreadContext *tc, MVMObject *check) {
     return !check || check == tc->instance->VMNull;
 }
+
+#endif /* MVM_6MODEL_REPRS_MVMNULL_H */

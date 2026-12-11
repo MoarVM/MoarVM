@@ -1,3 +1,6 @@
+#ifndef MVM_SPESH_STATS_H
+#define MVM_SPESH_STATS_H
+
 /* Statistics are stored per static frame. This data structure is only ever
  * read/written by the specializer thread. */
 struct MVMSpeshStats {
@@ -239,3 +242,5 @@ void MVM_spesh_sim_stack_gc_mark(MVMThreadContext *tc, MVMSpeshSimStack *sims,
     MVMGCWorklist *worklist);
 void MVM_spesh_sim_stack_gc_describe(MVMThreadContext *tc, MVMHeapSnapshotState *ss, MVMSpeshSimStack *sims);
 void MVM_spesh_sim_stack_destroy(MVMThreadContext *tc, MVMSpeshSimStack *sims);
+
+#endif /* MVM_SPESH_STATS_H */

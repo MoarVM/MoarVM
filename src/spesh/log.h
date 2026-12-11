@@ -1,3 +1,6 @@
+#ifndef MVM_SPESH_LOG_H
+#define MVM_SPESH_LOG_H
+
 /* Information about an inserted guard instruction due to logging. */
 struct MVMSpeshLogGuard {
     /* Instruction and containing basic block. */
@@ -49,3 +52,5 @@ void MVM_spesh_log_return_type(MVMThreadContext *tc, MVMObject *value);
 void MVM_spesh_log_return_to_unlogged(MVMThreadContext *tc);
 void MVM_spesh_log_dispatch_resolution_for_correlation_id(MVMThreadContext *tc,
         MVMint32 cid, MVMuint32 bytecode_offset, MVMuint16 result_index);
+
+#endif /* MVM_SPESH_LOG_H */

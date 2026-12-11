@@ -1,3 +1,6 @@
+#ifndef MVM_SPESH_FRAME_WALKER_H
+#define MVM_SPESH_FRAME_WALKER_H
+
 /* State maintained during a spesh-aware frame walk. */
 struct MVMSpeshFrameWalker {
     /* The current real MVMFrame that we are considering. */
@@ -76,3 +79,5 @@ MVM_STATIC_INLINE void MVM_spesh_frame_walker_cleanup(MVMThreadContext *tc,
         MVMSpeshFrameWalker *fw) {
     MVM_gc_root_temp_pop_n(tc, 2);
 }
+
+#endif /* MVM_SPESH_FRAME_WALKER_H */

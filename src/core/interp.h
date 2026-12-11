@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_INTERP_H
+#define MVM_CORE_INTERP_H
+
 /* A GC sync point is a point where we can check if we're being signalled
  * to stop to do a GC run. This is placed at points where it is safe to
  * do such a thing, and hopefully so that it happens often enough; note
@@ -166,3 +169,5 @@ static char * MVM_reg_get_debug_name(MVMThreadContext *tc, MVMuint16 type) {
             return "unknown";
     }
 }
+
+#endif /* MVM_CORE_INTERP_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_JIT_INTERFACE_H
+#define MVM_JIT_INTERFACE_H
+
 /* Function for getting effective (JIT/specialized/original) bytecode. */
 MVM_STATIC_INLINE MVMuint8 * MVM_frame_effective_bytecode(MVMFrame *f) {
     MVMSpeshCandidate *spesh_cand = f->spesh_cand;
@@ -40,3 +43,5 @@ MVMuint32 MVM_jit_code_get_active_inlines(MVMThreadContext *tc, MVMJitCode *code
 
 /* hackish interface */
 void MVM_jit_code_trampoline(MVMThreadContext *tc);
+
+#endif /* MVM_JIT_INTERFACE_H */

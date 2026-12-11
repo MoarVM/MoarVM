@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_P6OPAQUE_H
+#define MVM_6MODEL_REPRS_P6OPAQUE_H
+
 /* This is how an instance with the P6opaque representation starts. However, what
  * follows on from this depends on the declaration. For object attributes, it will
  * be a pointer size and point to another MVMObject. For native integers and
@@ -141,3 +144,5 @@ void MVM_p6opaque_attr_offset_and_arg_type(MVMThreadContext *tc, MVMObject *type
 MVMuint16 MVM_p6opaque_get_bigint_offset(MVMThreadContext *tc, MVMSTable *st);
 MVMuint32 MVM_p6opaque_offset_to_attr_idx(MVMThreadContext *tc, MVMObject *type, size_t offset);
 void MVM_P6opaque_at_pos(MVMThreadContext *tc, MVMSTable *st, MVMObject *root, void *data, MVMint64 index, MVMRegister *value, MVMuint16 kind);
+
+#endif /* MVM_6MODEL_REPRS_P6OPAQUE_H */

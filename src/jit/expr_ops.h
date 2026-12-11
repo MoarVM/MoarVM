@@ -1,3 +1,6 @@
+#ifndef MVM_JIT_EXPR_OPS_H
+#define MVM_JIT_EXPR_OPS_H
+
 /* This defines a macro that defines a list which will use a macro to
    define a list. It's a little trick I've gained from the luajit
    source code - the big advantage of course is that it keeps the list
@@ -80,3 +83,5 @@
     _(STACK, 0, 0), \
     /* End of list marker */ \
     _(MAX_NODES, 0, 0)
+
+#endif /* MVM_JIT_EXPR_OPS_H */

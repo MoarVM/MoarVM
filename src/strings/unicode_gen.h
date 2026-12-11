@@ -1,3 +1,6 @@
+#ifndef MVM_STRINGS_UNICODE_GEN_H
+#define MVM_STRINGS_UNICODE_GEN_H
+
 
 
 struct MVMUnicodeNamedValue {
@@ -285,3 +288,5 @@ typedef enum {
     MVM_UNICODE_PROPERTY_XID_START = 113,
     MVM_UNICODE_PROPERTY_Z = 114,
 } MVM_unicode_property_codes;
+
+#endif /* MVM_STRINGS_UNICODE_GEN_H */

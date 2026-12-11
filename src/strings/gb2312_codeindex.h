@@ -1,3 +1,6 @@
+#ifndef MVM_STRINGS_GB2312_CODEINDEX_H
+#define MVM_STRINGS_GB2312_CODEINDEX_H
+
 #define GB2312_NULL -1
 
 /* Conversion tables are generated according to mapping from
@@ -1807,3 +1810,5 @@ static MVMint32 gb2312_cp_to_index(MVMGrapheme32 codepoint) {
     }
     return result == 0 ? GB2312_NULL : result;
 }
+
+#endif /* MVM_STRINGS_GB2312_CODEINDEX_H */

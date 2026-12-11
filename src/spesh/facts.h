@@ -1,3 +1,6 @@
+#ifndef MVM_SPESH_FACTS_H
+#define MVM_SPESH_FACTS_H
+
 /* Facts we might have about a particular SSA version of a register. */
 struct MVMSpeshFacts {
     /* Flags indicating things we know. */
@@ -59,3 +62,5 @@ void MVM_spesh_facts_object_facts(MVMThreadContext *tc, MVMSpeshGraph *g,
     MVMSpeshOperand tgt, MVMObject *obj);
 void MVM_spesh_facts_guard_facts(MVMThreadContext *tc, MVMSpeshGraph *g, MVMSpeshBB *bb,
         MVMSpeshIns *ins);
+
+#endif /* MVM_SPESH_FACTS_H */

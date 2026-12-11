@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMOSHANDLE_H
+#define MVM_6MODEL_REPRS_MVMOSHANDLE_H
+
 /* Representation used by VM-level OS handles. */
 struct MVMOSHandleBody {
     /* The function table for this handle, determining how it will process
@@ -17,3 +20,5 @@ struct MVMOSHandle {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMOSHandle_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MVMOSHANDLE_H */
