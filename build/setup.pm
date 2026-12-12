@@ -453,7 +453,7 @@ my %OS_WIN32 = (
         },
         lf => {
             %TP_LF,
-            rule  => 'cd 3rdparty/libffi && ./autogen.sh && ./configure --disable-builddir --disable-docs --prefix=' . catdir(rel2abs(), '3rdparty', 'libffi', 'install') . ' CC=msvcc.sh CXX=msvcc.sh LD=link CPP="cl -nologo -EP" CXXCPP="cl -nologo -EP" CPPFLAGS="-DFFI_BUILDING_DLL -Wno-error=pointer-arith"\' && $(MAKE) install',
+            rule  => 'cd 3rdparty/libffi && ./autogen.sh && ./configure --disable-builddir --disable-docs --prefix=' . catdir(rel2abs(), '3rdparty', 'libffi', 'install') . ' CC="msvcc.sh -m64" CXX="msvcc.sh -m64" LD=link CPP="cl -nologo -EP" CXXCPP="cl -nologo -EP" CPPFLAGS="-DFFI_BUILDING_DLL -Wno-error=pointer-arith"\' && $(MAKE) install',
         }
     },
 );
