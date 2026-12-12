@@ -51,7 +51,7 @@ jobs:
           copyback: false
           cache-after-prepare: true
           prepare: |
-            pkg install -y perl5 gmake git
+            pkg install -y perl5 gmake git autoconf automake libtool
           run: |
             set -e
 
