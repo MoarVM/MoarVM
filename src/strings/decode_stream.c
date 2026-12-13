@@ -315,9 +315,10 @@ MVMString * MVM_string_decodestream_get_chars(MVMThreadContext *tc, MVMDecodeStr
 
     /* If we don't already have enough chars, try and decode more. */
     missing = missing_chars(tc, ds, chars);
-    ds->result_size_guess = missing;
-    if (missing)
+    if (missing) {
+        ds->result_size_guess = missing;
         run_decode(tc, ds, &missing, NULL, DECODE_NOT_EOF);
+    }
 
     /* If we've got enough, assemble a string. Otherwise, flag EOF and retry,
      * falling back to returning what's available. */
