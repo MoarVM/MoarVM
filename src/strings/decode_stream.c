@@ -71,6 +71,8 @@ static void free_chars(MVMThreadContext *tc, MVMDecodeStream *ds, MVMDecodeStrea
         MVM_free(chars);
     else
         ds->chars_reuse = chars;
+
+    ds->chars_head_pos = 0;
 }
 
 /* Throws away byte buffers no longer needed. */
@@ -285,7 +287,6 @@ static MVMString * take_chars(MVMThreadContext *tc, MVMDecodeStream *ds, MVMint3
                 MVM_free(cur_chars->chars);
                 free_chars(tc, ds, cur_chars);
                 ds->chars_head = next_chars;
-                ds->chars_head_pos = 0;
                 if (ds->chars_head == NULL)
                     ds->chars_tail = NULL;
             }
