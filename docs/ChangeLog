@@ -1,9 +1,27 @@
-New in XXXX:
+New in 2026.12:
 
+CI: 
 + Don't run CI on macos-14 because GitHub and Azure are dropping support
 + Add CI for ubuntu-26.04, macos-26, xcode-27
 + Update CI actions/checkout to v7
++ Don't need to include zmij directory twice
++ Move Azure pipelines to a more recent Windows image
 
+Deps:
++ Bump mimalloc to v3.7.0
+
+Code:
++ Make MVMSpeshArgGuardNode use 32-bit indexes
++ Add and use fast_float
++ Close a bound stdin through libuv, not behind its back
++ Keep a pending suspend request when a collection ends
++ Fix the output arrays of nqp::normalizecodes and nqp::strtocodes
++ Fix a VMArray splice of an array into itself
++ Refuse VMArray splices from sources it cannot copy from
++ Leave a VMArray unchanged when pop or unshift is given the wrong register kind
++ Don't move start in a VMArray splice of an array into itself at offset 0
++ Copy backwards in a VMArray self-splice that goes element by element
++ Use memmove for a VMArray splice of an array into itself
 
 New in 2026.11:
 
