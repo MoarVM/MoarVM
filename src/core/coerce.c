@@ -3,139 +3,12 @@
 
 #include "ffc.h"
 
-#if defined(_MSC_VER)
-#define strtoll _strtoi64
-#define snprintf _snprintf
-/* slightly adapted to use in MoarVM */
-//===-- int_lib.h - configuration header for compiler-rt  -----------------===//
-//
-// Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions.
-// See https://llvm.org/LICENSE.txt for license information.
-// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
-//
-//===----------------------------------------------------------------------===//
-//
-// This file is a configuration header for compiler-rt.
-// This file is not part of the interface of this library.
-//
-//===----------------------------------------------------------------------===//
-#if !defined(__clang__)
-#include <intrin.h>
-
-static int __inline __builtin_clz(uint32_t value) {
-  unsigned long leading_zero = 0;
-  if (_BitScanReverse(&leading_zero, value))
-    return 31 - leading_zero;
-  return 32;
-}
-
-#if defined(_M_ARM) || defined(_M_X64)
-
-static int __inline __builtin_clzll(uint64_t value) {
-  unsigned long leading_zero = 0;
-  if (_BitScanReverse64(&leading_zero, value))
-    return 63 - leading_zero;
-  return 64;
-}
-
-#else
-
-static int __inline __builtin_clzll(uint64_t value) {
-  uint32_t msh = (uint32_t)(value >> 32);
-  uint32_t lsh = (uint32_t)(value & 0xFFFFFFFF);
-  if (msh != 0)
-    return __builtin_clz(msh);
-  return 32 + __builtin_clz(lsh);
-}
-
-#endif
-#endif
-#endif
-
 MVMint64 MVM_coerce_istrue_s(MVMThreadContext *tc, MVMString *str) {
     return str == NULL || !IS_CONCRETE(str) || MVM_string_graphs_nocheck(tc, str) == 0 ? 0 : 1;
 }
 
-/* ui64toa and i64toa
-MIT License
+char work[zmij_int64_buffer_size];  /* Big enough for all unsigned also. */
 
-Copyright (c) 2017 James Edward Anhalt III - https://github.com/jeaiii/itoa
-with minor modifications for formatting and so it will compile as C code
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE. */
-
-typedef struct pair { char t, o; } pair;
-#define P(T) T, '0',  T, '1', T, '2', T, '3', T, '4', T, '5', T, '6', T, '7', T, '8', T, '9'
-static const pair s_pairs[] = { P('0'), P('1'), P('2'), P('3'), P('4'), P('5'), P('6'), P('7'), P('8'), P('9') };
-
-#define W(N, I) *(pair*)&b[N] = s_pairs[I]
-#define A(N) t = ((uint64_t)(1) << (32 + N / 5 * N * 53 / 16)) / (uint32_t)(1e##N) + 1 + N/6 - N/8, t *= u, t >>= N / 5 * N * 53 / 16, t += N / 6 * 4, W(0, t >> 32)
-#define S(N) b[N] = (char)((uint64_t)(10) * (uint32_t)(t) >> 32) + '0'
-#define D(N) t = (uint64_t)(100) * (uint32_t)(t), W(N, t >> 32)
-
-#define L0 b[0] = (char)(u) + '0'
-#define L1 W(0, u)
-#define L2 A(1), S(2)
-#define L3 A(2), D(2)
-#define L4 A(3), D(2), S(4)
-#define L5 A(4), D(2), D(4)
-#define L6 A(5), D(2), D(4), S(6)
-#define L7 A(6), D(2), D(4), D(6)
-#define L8 A(7), D(2), D(4), D(6), S(8)
-#define L9 A(8), D(2), D(4), D(6), D(8)
-
-#define LN(N) (L##N, b += N + 1)
-#define LZ LN
-
-#define LG(F) (u<100 ? u<10 ? F(0) : F(1) : u<1000000 ? u<10000 ? u<1000 ? F(2) : F(3) : u<100000 ? F(4) : F(5) : u<100000000 ? u<10000000 ? F(6) : F(7) : u<1000000000 ? F(8) : F(9))
-
-static char * u64toa_jeaiii(uint64_t n, char* b) {
-    uint32_t u;
-    uint64_t t;
-
-    if ((uint32_t)(n >> 32) == 0)
-        return u = (uint32_t)(n), LG(LZ);
-
-    uint64_t a = n / 100000000;
-
-    if ((uint32_t)(a >> 32) == 0) {
-        u = (uint32_t)(a);
-        LG(LN);
-    }
-    else {
-        u = (uint32_t)(a / 100000000);
-        LG(LN);
-        u = a % 100000000;
-        LN(7);
-    }
-
-    u = n % 100000000;
-    return LZ(7);
-}
-
-static char * i64toa_jeaiii(int64_t i, char* b) {
-    uint64_t n = i < 0 ? *b++ = '-', 0 - (uint64_t)(i) : (uint64_t)i;
-    return u64toa_jeaiii(n, b);
-}
-
-/* End code */
-static const int mag[] = { 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 15, 15, 15, 16, 16, 16, 16, 17, 17, 17, 18, 18, 18, 19, 19, 19, 19, 20, 20 };
 MVMString * MVM_coerce_i_s(MVMThreadContext *tc, MVMint64 i) {
     /* See if we can hit the cache. */
     const int cache = 0 <= i && i < MVM_INT_TO_STR_CACHE_SIZE;
@@ -145,34 +18,23 @@ MVMString * MVM_coerce_i_s(MVMThreadContext *tc, MVMint64 i) {
             return cached;
     }
     /* Otherwise, need to do the work; cache it if in range. */
-    const int is_negative = i < 0;
-    const int msb = 64 - __builtin_clzll((is_negative ? -i : i) | 1);
-    const int max_size = mag[msb] + is_negative + 1;
-    char *buffer;
     MVMString *result;
-    if (max_size <= 8) {
+    if (i > -10000000 && i < 100000000) {
         result = (MVMString *)MVM_repr_alloc_init(tc, tc->instance->VMString);
         result->body.storage_type = MVM_STRING_IN_SITU_8;
-        buffer = (char *)result->body.storage.in_situ_8;
+        const int len = zmij_write_int(work, sizeof(work), i) - work;
+        memcpy(result->body.storage.in_situ_8, work, 8);
+        result->body.num_graphs = len;
     }
     else {
-        buffer = MVM_malloc(max_size);
+        const int len = zmij_write_llong(work, sizeof(work), i) - work;
+        char *buffer = MVM_malloc(len);
+        memcpy(buffer, work, len);
+        result = MVM_string_ascii_from_buf_nocheck(tc, (MVMGrapheme8 *)buffer, len);
     }
-    const int len = i64toa_jeaiii(i, buffer) - buffer;
-    if (0 <= len) {
-        if (max_size > 8)
-            result = MVM_string_ascii_from_buf_nocheck(tc, (MVMGrapheme8 *)buffer, len);
-        else
-            result->body.num_graphs = len;
-        if (cache)
-            tc->instance->int_to_str_cache[i] = result;
-        return result;
-    }
-    else {
-        if (max_size > 8)
-            MVM_free(buffer);
-        MVM_exception_throw_adhoc(tc, "Could not stringify integer (%"PRId64")", i);
-    }
+    if (cache)
+        tc->instance->int_to_str_cache[i] = result;
+    return result;
 }
 
 MVMString * MVM_coerce_u_s(MVMThreadContext *tc, MVMuint64 i) {
@@ -184,33 +46,23 @@ MVMString * MVM_coerce_u_s(MVMThreadContext *tc, MVMuint64 i) {
             return cached;
     }
     /* Otherwise, need to do the work; cache it if in range. */
-    const int msb = 64 - __builtin_clzll(i | 1);
-    const int max_size = mag[msb] + 1;
-    char *buffer;
     MVMString *result;
-    if (max_size <= 8) {
+    if (i < 100000000) {
         result = (MVMString *)MVM_repr_alloc_init(tc, tc->instance->VMString);
         result->body.storage_type = MVM_STRING_IN_SITU_8;
-        buffer = (char *)result->body.storage.in_situ_8;
+        const int len = zmij_write_uint(work, sizeof(work), i) - work;
+        memcpy(result->body.storage.in_situ_8, work, 8);
+        result->body.num_graphs = len;
     }
     else {
-        buffer = MVM_malloc(max_size);
+        const int len = zmij_write_ullong(work, sizeof(work), i) - work;
+        char *buffer = MVM_malloc(len);
+        memcpy(buffer, work, len);
+        result = MVM_string_ascii_from_buf_nocheck(tc, (MVMGrapheme8 *)buffer, len);
     }
-    const int len = i64toa_jeaiii(i, buffer) - buffer;
-    if (0 <= len) {
-        if (max_size > 8)
-            result = MVM_string_ascii_from_buf_nocheck(tc, (MVMGrapheme8 *)buffer, len);
-        else
-            result->body.num_graphs = len;
-        if (cache)
-            tc->instance->int_to_str_cache[i] = result;
-        return result;
-    }
-    else {
-        if (max_size > 8)
-            MVM_free(buffer);
-        MVM_exception_throw_adhoc(tc, "Could not stringify integer (%"PRId64")", i);
-    }
+    if (cache)
+        tc->instance->int_to_str_cache[i] = result;
+    return result;
 }
 
 MVMString * MVM_coerce_n_s(MVMThreadContext *tc, MVMnum64 n) {
