@@ -1,3 +1,6 @@
+#ifndef MVM_STRINGS_NFG_H
+#define MVM_STRINGS_NFG_H
+
 /* State kept around for implementing Normal Form Grapheme. The design is such
  * that we can always do lookups without needing to acquire a lock. When we
  * do additions of new synthetics, we must acquire the lock before doing so,
@@ -92,3 +95,5 @@ MVMint32 MVM_nfg_is_concat_stable(MVMThreadContext *tc, MVMString *a, MVMString 
 /* NFG subsystem initialization and cleanup. */
 void MVM_nfg_init(MVMThreadContext *tc);
 void MVM_nfg_destroy(MVMThreadContext *tc);
+
+#endif /* MVM_STRINGS_NFG_H */

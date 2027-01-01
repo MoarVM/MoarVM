@@ -1,3 +1,6 @@
+#ifndef MVM_MEMDEBUG_H
+#define MVM_MEMDEBUG_H
+
 #ifdef MVM_VALGRIND_SUPPORT
 #  include <valgrind/memcheck.h>
 
@@ -9,3 +12,5 @@
 #define VALGRIND_MOVE_MEMPOOL(poolA, poolB) do { } while (0)
 #define VALGRIND_MAKE_MEM_DEFINED(addr, size) do { } while (0)
 #endif
+
+#endif /* MVM_MEMDEBUG_H */

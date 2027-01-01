@@ -1,3 +1,6 @@
+#ifndef MVM_GC_WORKLIST_H
+#define MVM_GC_WORKLIST_H
+
 /* A worklist holds the current set of pointers we have got in the queue
  * to scan. We hide away the details of it behind this abstraction since
  * the order in which we hand things back from it can have a big influence
@@ -116,3 +119,5 @@ void MVM_gc_worklist_destroy(MVMThreadContext *tc, MVMGCWorklist *worklist);
 /* The number of pointers we assume the list may need to hold initially;
  * it will be resized as needed. */
 #define MVM_GC_WORKLIST_START_SIZE      256
+
+#endif /* MVM_GC_WORKLIST_H */

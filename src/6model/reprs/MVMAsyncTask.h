@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMASYNCTASK_H
+#define MVM_6MODEL_REPRS_MVMASYNCTASK_H
+
 /* States an async task can be in. */
 #define MVM_ASYNC_TASK_STATE_NEW        0
 #define MVM_ASYNC_TASK_STATE_SETUP      1
@@ -33,3 +36,5 @@ struct MVMAsyncTask {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMAsyncTask_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MVMASYNCTASK_H */

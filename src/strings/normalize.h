@@ -1,3 +1,6 @@
+#ifndef MVM_STRINGS_NORMALIZE_H
+#define MVM_STRINGS_NORMALIZE_H
+
 /* Normalization modes. Numbers picked so that:
  *  - The LSB tells us whether to do canonical or compatibility normalization
  *  - The second bit tells us whether to do canonical normalization
@@ -228,3 +231,5 @@ MVM_STATIC_INLINE MVMGrapheme32 MVM_unicode_normalizer_translated_crlf(MVMThread
         ? '\n'
         : MVM_nfg_crlf_grapheme(tc);
 }
+
+#endif /* MVM_STRINGS_NORMALIZE_H */

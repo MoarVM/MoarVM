@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_OPLABELS_H
+#define MVM_CORE_OPLABELS_H
+
 /* This file is generated from src/core/oplist by tools/update_ops.raku. */
 
 static const void * const LABELS[] = {
@@ -2050,3 +2053,5 @@ static const void * const LABELS[] = {
     &&OP_CALL_EXTOP,
     &&OP_CALL_EXTOP
 };
+
+#endif /* MVM_CORE_OPLABELS_H */

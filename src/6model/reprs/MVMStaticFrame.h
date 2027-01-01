@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMSTATICFRAME_H
+#define MVM_6MODEL_REPRS_MVMSTATICFRAME_H
+
 /* Representation for static code in the VM. Partially populated on first
  * call or usage. */
 struct MVMStaticFrameBody {
@@ -166,3 +169,5 @@ const MVMREPROps * MVMStaticFrame_initialize(MVMThreadContext *tc);
 char * MVM_staticframe_file_location(MVMThreadContext *tc, MVMStaticFrame *sf);
 
 MVMuint32 MVM_get_lexical_by_name(MVMThreadContext *tc, MVMStaticFrame *sf, MVMString *name);
+
+#endif /* MVM_6MODEL_REPRS_MVMSTATICFRAME_H */

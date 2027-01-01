@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_CPPSTRUCT_H
+#define MVM_6MODEL_REPRS_CPPSTRUCT_H
+
 /* Attribute location flags. */
 #define MVM_CPPSTRUCT_ATTR_IN_STRUCT 0
 #define MVM_CPPSTRUCT_ATTR_CSTRUCT   1
@@ -85,3 +88,5 @@ struct MVMCPPStructREPRData {
 
 /* Initializes the CPPStruct REPR. */
 const MVMREPROps * MVMCPPStruct_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_CPPSTRUCT_H */

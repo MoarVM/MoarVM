@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_NFA_H
+#define MVM_6MODEL_REPRS_NFA_H
+
 /* NFA constants that are part of the NFA REPR API. */
 #define MVM_NFA_EDGE_FATE              0
 #define MVM_NFA_EDGE_EPSILON           1
@@ -68,3 +71,5 @@ MVMObject * MVM_nfa_from_statelist(MVMThreadContext *tc, MVMObject *states, MVMO
 MVMObject * MVM_nfa_run_proto(MVMThreadContext *tc, MVMObject *nfa, MVMString *target, MVMint64 offset);
 void MVM_nfa_run_alt(MVMThreadContext *tc, MVMObject *nfa, MVMString *target,
     MVMint64 offset, MVMObject *bstack, MVMObject *cstack, MVMObject *labels);
+
+#endif /* MVM_6MODEL_REPRS_NFA_H */

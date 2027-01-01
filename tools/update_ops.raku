@@ -200,6 +200,9 @@ sub MAIN($file = "src/core/oplist") {
 
     # Generate header file.
     my $hf = open("src/core/ops.h", :w);
+    $hf.say("#ifndef MVM_CORE_OPS_H");
+    $hf.say("#define MVM_CORE_OPS_H");
+    $hf.say("");
     $hf.say("/* This file is generated from $file by tools/update_ops.raku. */");
     $hf.say("");
     $hf.say(opcode_defines(@ops));
@@ -209,6 +212,8 @@ sub MAIN($file = "src/core/oplist") {
     $hf.say('MVM_PUBLIC const MVMOpInfo * MVM_op_get_op(unsigned short op);');
     $hf.say('MVM_PUBLIC MVMuint8 MVM_op_is_allowed_in_confprog(unsigned short op);');
     $hf.say('MVM_PUBLIC const char * MVM_op_get_mark(unsigned short op);');
+    $hf.say("");
+    $hf.say("#endif /* MVM_CORE_OPS_H */");
     $hf.close;
 
     # Generate C file
@@ -238,9 +243,14 @@ sub MAIN($file = "src/core/oplist") {
 
     # Generate cgoto labels header.
     my $lf = open('src/core/oplabels.h', :w);
+    $lf.say("#ifndef MVM_CORE_OPLABELS_H");
+    $lf.say("#define MVM_CORE_OPLABELS_H");
+    $lf.say("");
     $lf.say("/* This file is generated from $file by tools/update_ops.raku. */");
     $lf.say("");
     $lf.say(op_labels(@ops));
+    $lf.say("");
+    $lf.say("#endif /* MVM_CORE_OPLABELS_H */");
     $lf.close;
 
     my %op_constants = NQP => op_constants(@ops, "NQP"), Raku => op_constants(@ops, "Raku");

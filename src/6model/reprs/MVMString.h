@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMSTRING_H
+#define MVM_6MODEL_REPRS_MVMSTRING_H
+
 /* Representation used by VM-level strings.
  *
  * Strings come in one of 3 forms today, with 1 expected future form:
@@ -76,3 +79,5 @@ struct MVMString {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMString_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MVMSTRING_H */

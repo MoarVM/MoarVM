@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_SC_H
+#define MVM_6MODEL_SC_H
+
 /* SC manipulation functions. */
 MVMObject * MVM_sc_create(MVMThreadContext *tc, MVMString *handle);
 void MVM_sc_add_all_scs_entry(MVMThreadContext *tc, MVMSerializationContextBody *scb);
@@ -180,3 +183,5 @@ MVM_STATIC_INLINE void MVM_SC_WB_ST(MVMThreadContext *tc, MVMSTable *st) {
     if (MVM_sc_get_idx_of_sc(&st->header) > 0)
         MVM_sc_wb_hit_st(tc, st);
 }
+
+#endif /* MVM_6MODEL_SC_H */

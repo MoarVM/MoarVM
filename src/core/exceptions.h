@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_EXCEPTIONS_H
+#define MVM_CORE_EXCEPTIONS_H
+
 /* Exception handler actions. */
 #define MVM_EX_ACTION_GOTO                0
 #define MVM_EX_ACTION_GOTO_WITH_PAYLOAD   1
@@ -114,3 +117,5 @@ void MVM_exception_returnafterunwind(MVMThreadContext *tc, MVMObject *ex);
 #define MVM_exitcode_gcnursery      17
 #define MVM_exitcode_threads        18
 #define MVM_exitcode_gcorch         19
+
+#endif /* MVM_CORE_EXCEPTIONS_H */

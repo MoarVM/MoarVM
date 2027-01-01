@@ -1,3 +1,6 @@
+#ifndef MVM_PROFILER_LOG_H
+#define MVM_PROFILER_LOG_H
+
 /* Per-thread profiling data. */
 struct MVMProfileThreadData {
     /* The current call graph node we're in. */
@@ -242,3 +245,5 @@ void MVM_profiler_log_spesh_end(MVMThreadContext *tc);
 void MVM_profiler_log_osr(MVMThreadContext *tc, MVMuint64 jitted);
 void MVM_profiler_log_deopt_one(MVMThreadContext *tc);
 void MVM_profiler_log_deopt_all(MVMThreadContext *tc);
+
+#endif /* MVM_PROFILER_LOG_H */

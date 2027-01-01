@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_STR_HASH_TABLE_H
+#define MVM_CORE_STR_HASH_TABLE_H
+
 /* A Better Hash.
 
 A C implementation of https://github.com/martinus/robin-hood-hashing
@@ -512,3 +515,5 @@ MVM_STATIC_INLINE int MVM_str_hash_at_end(MVMThreadContext *tc,
 #endif
     return iterator.pos == 0;
 }
+
+#endif /* MVM_CORE_STR_HASH_TABLE_H */

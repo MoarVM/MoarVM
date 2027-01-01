@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_KNOWHOWATTRIBUTEREPR_H
+#define MVM_6MODEL_REPRS_KNOWHOWATTRIBUTEREPR_H
+
 /* Representation used for bootstrapping attributes. */
 struct MVMKnowHOWAttributeREPRBody {
     /* The attribute's name. */
@@ -16,3 +19,5 @@ struct MVMKnowHOWAttributeREPR {
 
 /* Function for REPR setup. */
 const MVMREPROps * MVMKnowHOWAttributeREPR_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_KNOWHOWATTRIBUTEREPR_H */

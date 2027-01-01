@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_HLL_H
+#define MVM_CORE_HLL_H
+
 /* The configuration for a particular High Level Language. Of note, this
  * indicates the types to use in various situations. */
 struct MVMHLLConfig {
@@ -81,3 +84,5 @@ MVM_PUBLIC MVMHLLConfig * MVM_hll_current(MVMThreadContext *tc);
 void MVM_hll_enter_compilee_mode(MVMThreadContext *tc);
 void MVM_hll_leave_compilee_mode(MVMThreadContext *tc);
 MVM_PUBLIC MVMObject * MVM_hll_sym_get(MVMThreadContext *tc, MVMString *hll, MVMString *sym);
+
+#endif /* MVM_CORE_HLL_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_COMPUNIT_H
+#define MVM_CORE_COMPUNIT_H
+
 MVMCompUnit * MVM_cu_from_bytes(MVMThreadContext *tc, MVMuint8 *bytes, MVMuint32 size);
 MVMCompUnit * MVM_cu_map_from_file(MVMThreadContext *tc, const char *filename, MVMint32 free_filename);
 MVMCompUnit * MVM_cu_map_from_file_handle(MVMThreadContext *tc, uv_file fd, MVMuint64 pos);
@@ -14,3 +17,5 @@ MVM_STATIC_INLINE void MVM_cu_ensure_string_decoded(MVMThreadContext *tc, MVMCom
     if (!cu->body.strings[idx])
         MVM_cu_obtain_string(tc, cu, idx);
 }
+
+#endif /* MVM_CORE_COMPUNIT_H */

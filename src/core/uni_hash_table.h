@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_UNI_HASH_TABLE_H
+#define MVM_CORE_UNI_HASH_TABLE_H
+
 /* A Better Hash.
 
 A C implementation of https://github.com/martinus/robin-hood-hashing
@@ -71,3 +74,5 @@ struct MVMUniHashEntry {
     MVMuint32 hash_val;
     MVMint32 value;
 };
+
+#endif /* MVM_CORE_UNI_HASH_TABLE_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_GEN_CONFIG_H
+#define MVM_GEN_CONFIG_H
+
 /* !!!
  * If you're looking at config.h and thinking of editing - this is a
  * generated file. See build/config.h.in, unless you're just twiddling
@@ -133,3 +136,5 @@
 #define MVM_LIKELY(condition) @expect_likely@
 #define MVM_UNLIKELY(condition) @expect_unlikely@
 #define MVM_EXPECT(condition, expection) @expect_condition@
+
+#endif /* MVM_GEN_CONFIG_H */

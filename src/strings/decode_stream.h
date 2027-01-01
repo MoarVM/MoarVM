@@ -1,3 +1,6 @@
+#ifndef MVM_STRINGS_DECODE_STREAM_H
+#define MVM_STRINGS_DECODE_STREAM_H
+
 /* Represents a bytes => chars decoding stream. */
 struct MVMDecodeStream {
     /* Head and tail of the input byte buffers. */
@@ -120,3 +123,5 @@ void MVM_string_decodestream_destroy(MVMThreadContext *tc, MVMDecodeStream *ds);
 void MVM_string_decode_stream_sep_default(MVMThreadContext *tc, MVMDecodeStreamSeparators *sep_spec);
 void MVM_string_decode_stream_sep_from_strings(MVMThreadContext *tc, MVMDecodeStreamSeparators *sep_spec, MVMString **seps, MVMint32 num_seps);
 void MVM_string_decode_stream_sep_destroy(MVMThreadContext *tc, MVMDecodeStreamSeparators *sep_spec);
+
+#endif /* MVM_STRINGS_DECODE_STREAM_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_NATIVEREF_H
+#define MVM_6MODEL_REPRS_NATIVEREF_H
+
 /* Representation of a reference to a native value. */
 struct MVMNativeRefBody {
     union {
@@ -104,3 +107,5 @@ AO_t * MVM_nativeref_as_atomic_lex_i(MVMThreadContext *tc, MVMObject *ref_obj);
 AO_t * MVM_nativeref_as_atomic_attribute_i(MVMThreadContext *tc, MVMObject *ref_obj);
 AO_t * MVM_nativeref_as_atomic_positional_i(MVMThreadContext *tc, MVMObject *ref_obj);
 AO_t * MVM_nativeref_as_atomic_multidim_i(MVMThreadContext *tc, MVMObject *ref_obj);
+
+#endif /* MVM_6MODEL_REPRS_NATIVEREF_H */

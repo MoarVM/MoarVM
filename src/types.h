@@ -1,3 +1,6 @@
+#ifndef MVM_TYPES_H
+#define MVM_TYPES_H
+
 /* struct and union types are forward-declared for convenience */
 
 typedef struct MVMActiveHandler MVMActiveHandler;
@@ -336,3 +339,5 @@ typedef struct MVMTracked MVMTracked;
 typedef struct MVMTrackedBody MVMTrackedBody;
 typedef struct MVMStat MVMStat;
 typedef struct MVMStatBody MVMStatBody;
+
+#endif /* MVM_TYPES_H */

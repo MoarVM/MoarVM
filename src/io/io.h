@@ -1,3 +1,6 @@
+#ifndef MVM_IO_IO_H
+#define MVM_IO_IO_H
+
 /* Operation table for I/O. A given handle type may implement any number of
  * these sections. */
 struct MVMIOOps {
@@ -119,3 +122,5 @@ int is_absolute_path(const char *path);
 #ifdef _WIN32
 int MVM_set_std_handle_to_nul(FILE* file, int fd, BOOL read, int std_handle_type);
 #endif
+
+#endif /* MVM_IO_IO_H */

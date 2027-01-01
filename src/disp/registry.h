@@ -1,3 +1,6 @@
+#ifndef MVM_DISP_REGISTRY_H
+#define MVM_DISP_REGISTRY_H
+
 /* The definition of a dispatcher, stored in the registry. */
 struct MVMDispDefinition {
     /* The ID of the dispatcher, used to look it up. */
@@ -45,3 +48,5 @@ MVMDispDefinition * MVM_disp_registry_find(MVMThreadContext *tc, MVMString *id);
 void MVM_disp_registry_mark(MVMThreadContext *tc, MVMGCWorklist *worklist);
 void MVM_disp_registry_describe(MVMThreadContext *tc, MVMHeapSnapshotState *snapshot);
 void MVM_disp_registry_destroy(MVMThreadContext *tc);
+
+#endif /* MVM_DISP_REGISTRY_H */

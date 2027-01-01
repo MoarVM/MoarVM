@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_FIXKEY_HASH_TABLE_FUNCS_H
+#define MVM_CORE_FIXKEY_HASH_TABLE_FUNCS_H
+
 /* These are private. We need them out here for the inline functions. Use those.
  */
 /* See comments in hash_allocate_common (and elsewhere) before changing the
@@ -178,3 +181,5 @@ MVM_STATIC_INLINE void MVM_fixkey_hash_foreach(MVMThreadContext *tc, MVMFixKeyHa
         entry_raw -= sizeof(MVMString ***);
     }
 }
+
+#endif /* MVM_CORE_FIXKEY_HASH_TABLE_FUNCS_H */

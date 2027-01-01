@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_VECTOR_H
+#define MVM_CORE_VECTOR_H
+
 /* An as-small-as-possible dynamic array implementation. */
 #define MVM_VECTOR_DECL(type, x) type *x; \
     size_t x ## _num; \
@@ -79,3 +82,5 @@
         (a ## _alloc) = (b ## _alloc); \
         (a ## _num) = (b ## _num); \
     } while (0)
+
+#endif /* MVM_CORE_VECTOR_H */

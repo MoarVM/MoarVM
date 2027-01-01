@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_CUNION_H
+#define MVM_6MODEL_REPRS_CUNION_H
+
 /* Attribute location flags. */
 #define MVM_CUNION_ATTR_IN_STRUCT 0
 #define MVM_CUNION_ATTR_CSTRUCT   1
@@ -85,3 +88,5 @@ struct MVMCUnionREPRData {
 
 /* Initializes the CUnion REPR. */
 const MVMREPROps * MVMCUnion_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_CUNION_H */

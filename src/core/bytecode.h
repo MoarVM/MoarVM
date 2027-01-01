@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_BYTECODE_H
+#define MVM_CORE_BYTECODE_H
+
 /* Bytecode annotation, post-resolution. */
 struct MVMBytecodeAnnotation {
     MVMuint32 bytecode_offset;
@@ -21,3 +24,5 @@ MVM_STATIC_INLINE const MVMOpInfo * MVM_bytecode_get_validated_op_info(MVMThread
         ? MVM_op_get_op(opcode)
         : MVM_ext_resolve_extop_record_in_cu(tc, cu, opcode);
 }
+
+#endif /* MVM_CORE_BYTECODE_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_SPESH_PLAN_H
+#define MVM_SPESH_PLAN_H
+
 /* The minimum number OSR hits a static frame as a whole has to receive
  * (across all callsites and type tuples) before it is hot enough to further
  * consider. Make this at least as high as a the threshold for a fairly large
@@ -79,3 +82,5 @@ void MVM_spesh_plan_gc_mark(MVMThreadContext *tc, MVMSpeshPlan *plan, MVMGCWorkl
 void MVM_spesh_plan_gc_describe(MVMThreadContext *tc, MVMHeapSnapshotState *ss, MVMSpeshPlan *plan);
 void MVM_spesh_plan_destroy(MVMThreadContext *tc, MVMSpeshPlan *plan);
 MVMSpeshStatsType * MVM_spesh_plan_copy_type_tuple(MVMThreadContext *tc, MVMCallsite *cs, MVMSpeshStatsType *to_copy);
+
+#endif /* MVM_SPESH_PLAN_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_PLATFORM_MEMMEM_H
+#define MVM_PLATFORM_MEMMEM_H
+
 /* On Linux we use glibc's memmem which uses the Knuth-Morris-Pratt algorithm.
  * We use FreeBSD's libc memmem on Windows and MacOS, which uses
  * Crochemore-Perrin two-way string matching.
@@ -22,3 +25,5 @@ void *memmem(const void *h0, size_t k, const void *n0, size_t l);
 
 /* Extended info:
  * In glibc, the Knuth-Morris-Pratt algorithm was added as of git tag glibc-2.8-44-g0caca71ac9 */
+
+#endif /* MVM_PLATFORM_MEMMEM_H */

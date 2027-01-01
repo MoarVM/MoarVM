@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_OPS_H
+#define MVM_CORE_OPS_H
+
 /* This file is generated from src/core/oplist by tools/update_ops.raku. */
 
 /* Op name defines. */
@@ -981,3 +984,5 @@
 MVM_PUBLIC const MVMOpInfo * MVM_op_get_op(unsigned short op);
 MVM_PUBLIC MVMuint8 MVM_op_is_allowed_in_confprog(unsigned short op);
 MVM_PUBLIC const char * MVM_op_get_mark(unsigned short op);
+
+#endif /* MVM_CORE_OPS_H */

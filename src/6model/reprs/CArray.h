@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_CARRAY_H
+#define MVM_6MODEL_REPRS_CARRAY_H
+
 /* Body of a CArray. */
 struct MVMCArrayBody {
     /* The storage of C-land elements. */
@@ -50,3 +53,5 @@ struct MVMCArrayREPRData {
 
 /* Initializes the CArray REPR. */
 const MVMREPROps * MVMCArray_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_CARRAY_H */

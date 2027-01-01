@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_DECODER_H
+#define MVM_6MODEL_REPRS_DECODER_H
+
 /* Representation used for a VM-provided decoder. */
 struct MVMDecoderBody {
     AO_t in_use;
@@ -28,3 +31,5 @@ MVMString * MVM_decoder_take_line(MVMThreadContext *tc, MVMDecoder *decoder,
 MVMint64 MVM_decoder_bytes_available(MVMThreadContext *tc, MVMDecoder *decoder);
 MVMObject * MVM_decoder_take_bytes(MVMThreadContext *tc, MVMDecoder *decoder,
                                    MVMObject *buf_type, MVMint64 bytes);
+
+#endif /* MVM_6MODEL_REPRS_DECODER_H */

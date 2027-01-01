@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MULTIDIMARRAY_H
+#define MVM_6MODEL_REPRS_MULTIDIMARRAY_H
+
 /* Body of a multi-dim array is two blobs of memory: one holding the sizes of
  * the dimensions, and another holding the storage. The number of dimensions
  * is part of the type. */
@@ -48,3 +51,5 @@ struct MVMMultiDimArrayREPRData {
 
 /* Initializes the MultiDimArray REPR. */
 const MVMREPROps * MVMMultiDimArray_initialize(MVMThreadContext *tc);
+
+#endif /* MVM_6MODEL_REPRS_MULTIDIMARRAY_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_GCC_DIAG_H
+#define MVM_GCC_DIAG_H
+
 /* GCC diagnostics control macros courtesy of:
  *   http://dbp-consulting.com/tutorials/SuppressingGCCWarnings.html
  */
@@ -18,3 +21,5 @@
 # define GCC_DIAG_OFF(x)
 # define GCC_DIAG_ON(x)
 #endif
+
+#endif /* MVM_GCC_DIAG_H */

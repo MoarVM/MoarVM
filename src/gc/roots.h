@@ -1,3 +1,6 @@
+#ifndef MVM_GC_ROOTS_H
+#define MVM_GC_ROOTS_H
+
 /* Set this flag to debug temporary root pushes/pops. */
 #define MVM_TEMP_ROOT_DEBUG 0
 
@@ -191,3 +194,5 @@ void MVM_gc_root_add_frame_registers_to_worklist(MVMThreadContext *tc, MVMGCWork
         __MVMROOT_VAR_NAME != 0 \
         ; \
     MVM_gc_root_temp_pop_n(tc, 6), __MVMROOT_VAR_NAME = 0)
+
+#endif /* MVM_GC_ROOTS_H */

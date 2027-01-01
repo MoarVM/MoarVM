@@ -1,3 +1,6 @@
+#ifndef MVM_SPESH_ARG_GUARD_H
+#define MVM_SPESH_ARG_GUARD_H
+
 /* Specializations are selected using argument guards. These are arranged in
  * a tree, which is walked by a small interpreter. In the future, it may also
  * be compiled into machine code. */
@@ -87,3 +90,5 @@ void MVM_spesh_arg_guard_gc_describe(MVMThreadContext *tc, MVMHeapSnapshotState 
                                      MVMSpeshArgGuard *ag);
 void MVM_spesh_arg_guard_destroy(MVMThreadContext *tc, MVMSpeshArgGuard *ag, MVMuint32 safe);
 void MVM_spesh_arg_guard_discard(MVMThreadContext *tc, MVMStaticFrame *sf);
+
+#endif /* MVM_SPESH_ARG_GUARD_H */

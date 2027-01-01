@@ -1,3 +1,6 @@
+#ifndef MVM_6MODEL_REPRS_MVMSPESHCANDIDATE_H
+#define MVM_6MODEL_REPRS_MVMSPESHCANDIDATE_H
+
 /* A specialization candidate. */
 struct MVMSpeshCandidateBody {
     /* The callsite that this specialization is for. */
@@ -95,3 +98,5 @@ const MVMREPROps * MVMSpeshCandidate_initialize(MVMThreadContext *tc);
 /* Functions for creating and clearing up specializations. */
 void MVM_spesh_candidate_add(MVMThreadContext *tc, MVMSpeshPlanned *p);
 void MVM_spesh_candidate_discard_existing(MVMThreadContext *tc, MVMStaticFrame *sf);
+
+#endif /* MVM_6MODEL_REPRS_MVMSPESHCANDIDATE_H */

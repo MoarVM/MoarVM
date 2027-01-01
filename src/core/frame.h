@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_FRAME_H
+#define MVM_CORE_FRAME_H
+
 /* Frame flags; provide some HLLs can alias. */
 #define MVM_FRAME_FLAG_STATE_INIT       1 << 0
 #define MVM_FRAME_FLAG_EXIT_HAND_RUN    1 << 1
@@ -179,3 +182,5 @@ MVMuint16 MVM_frame_translate_to_primspec(MVMThreadContext *tc, MVMuint16 kind);
 MVMuint16 MVM_frame_lexical_primspec(MVMThreadContext *tc, MVMFrame *f, MVMString *name);
 MVMFrameExtra * MVM_frame_extra(MVMThreadContext *tc, MVMFrame *f);
 MVMObject * MVM_frame_caller_code(MVMThreadContext *tc);
+
+#endif /* MVM_CORE_FRAME_H */

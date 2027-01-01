@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_STR_HASH_TABLE_FUNCS_H
+#define MVM_CORE_STR_HASH_TABLE_FUNCS_H
+
 /* These are private. We need them out here for the inline functions. Use those.
  */
 /* See comments in hash_allocate_common (and elsewhere) before changing the
@@ -606,3 +609,5 @@ MVM_STATIC_INLINE MVMHashNumItems MVM_str_hash_entry_size(MVMThreadContext *tc,
 
     return control ? control->entry_size : 0;
 }
+
+#endif /* MVM_CORE_STR_HASH_TABLE_FUNCS_H */

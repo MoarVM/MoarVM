@@ -1,3 +1,6 @@
+#ifndef MVM_CORE_FIXKEY_HASH_TABLE_H
+#define MVM_CORE_FIXKEY_HASH_TABLE_H
+
 /* A Better Hash.
 
 A C implementation of https://github.com/martinus/robin-hood-hashing
@@ -102,3 +105,5 @@ struct MVMFixKeyHashTableControl {
 struct MVMFixKeyHashTable {
     struct MVMFixKeyHashTableControl *table;
 };
+
+#endif /* MVM_CORE_FIXKEY_HASH_TABLE_H */

@@ -1,3 +1,6 @@
+#ifndef MVM_DISP_INLINE_CACHE_H
+#define MVM_DISP_INLINE_CACHE_H
+
 /* Inline cache storage is used for instructions that want to cache data as
  * they are interpreted. This is primarily used by the dispatch instructions
  * in order to store guards, but getlexstatic_o also emits a super-simple
@@ -107,3 +110,5 @@ MVMuint32 MVM_disp_inline_cache_transition(MVMThreadContext *tc,
 void MVM_disp_inline_cache_destroy(MVMThreadContext *tc, MVMDispInlineCache *cache);
 MVMuint32 MVM_disp_inline_cache_get_kind(MVMThreadContext *tc, MVMDispInlineCacheEntry *entry);
 MVMint32 MVM_disp_inline_cache_try_get_kind(MVMThreadContext *tc, MVMDispInlineCacheEntry *entry);
+
+#endif /* MVM_DISP_INLINE_CACHE_H */

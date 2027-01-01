@@ -1,3 +1,6 @@
+#ifndef MVM_DISP_LABELS_H
+#define MVM_DISP_LABELS_H
+
 static const void * const LABELS[] = {
         &&MVMDispOpcodeStartResumption,
         &&MVMDispOpcodeNextResumption,
@@ -57,3 +60,5 @@ static const void * const LABELS[] = {
         &&MVMDispOpcodeResultCFunction,
         &&MVMDispOpcodeResultForeignCode
 };
+
+#endif /* MVM_DISP_LABELS_H */

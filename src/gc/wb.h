@@ -1,3 +1,6 @@
+#ifndef MVM_GC_WB_H
+#define MVM_GC_WB_H
+
 /* Functions for if the write barriers are hit. */
 MVM_PUBLIC void MVM_gc_write_barrier_hit(MVMThreadContext *tc, MVMCollectable *update_root);
 MVM_PUBLIC void MVM_gc_write_barrier_hit_by(MVMThreadContext *tc, MVMCollectable *update_root,
@@ -37,3 +40,5 @@ MVM_STATIC_INLINE void MVM_gc_write_barrier_no_update_referenced(MVMThreadContex
         update_addr = _r; \
     }
 #endif
+
+#endif /* MVM_GC_WB_H */
